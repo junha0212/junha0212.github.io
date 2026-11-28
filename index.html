@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junha Park</title>
+  <meta name="author" content="Junha Park">
+  <meta name="description" content="Junha Park is an undergraduate student in Electrical and Computer Engineering at Seoul National University, working on resource-efficient medical foundation models and cross-model knowledge transfer.">
+  <meta property="og:title" content="Junha Park">
+  <meta property="og:description" content="Undergraduate researcher at Seoul National University: resource-efficient medical foundation models, generative models for medical imaging, and cross-model knowledge transfer.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="images/profile.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+<main>
+
+  <!-- ===================== Intro ===================== -->
+  <section class="intro">
+    <div class="intro-text">
+      <h1 class="name">Junha Park</h1>
+      <p>
+        I am an undergraduate student in Electrical and Computer Engineering at
+        <a href="https://en.snu.ac.kr">Seoul National University</a>.
+        I am currently an undergraduate research intern at the
+        <a href="https://mpr.snu.ac.kr">Machine Perception &amp; Reasoning Lab</a>,
+        advised by <a href="https://ppolon.github.io">Prof. Jonghyun Choi</a>.
+        Previously, I worked with <a href="https://list.snu.ac.kr/jongho-lee">Prof. Jongho Lee</a> at the
+        <a href="https://list.snu.ac.kr">Laboratory for Imaging Science &amp; Technology</a>
+        on generative models for MRI.
+      </p>
+      <p>
+        My goal is to develop resource-efficient, adaptable medical foundation models.
+        I want to reuse specialized knowledge as pretrained backbones evolve, so that costly
+        domain-specific adaptation does not have to be repeated, and to build smaller medical
+        models that inherit useful capabilities from larger pretrained ones.
+      </p>
+      <p>
+        From 2023 to 2025, I served in the Republic of Korea Air Force as an information systems specialist.
+      </p>
+      <p class="links">
+        <a href="mailto:junha_0212@snu.ac.kr">Email</a>
+        <a href="cv.pdf">CV</a>
+        <a href="https://github.com/junha0212">GitHub</a>
+        <!-- Uncomment once available:
+        <a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a>
+        <a href="https://www.linkedin.com/in/XXXX">LinkedIn</a>
+        -->
+      </p>
+    </div>
+    <div class="photo">
+      <img src="images/profile.jpg" alt="Photo of Junha Park">
+    </div>
+  </section>
+
+  <!-- ===================== News ===================== -->
+  <section>
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="date">Fall 2026</span><span>Awarded the Eminence Scholarship (full tuition) from the Department of ECE, SNU.</span></li>
+      <li><span class="date">Aug 2026</span><span>Received the <strong>Best Trainee Poster Presentation Award (Silver)</strong> at <a href="https://icmri.ksmrm.org/2026m">ICMRI 2026</a>.</span></li>
+      <li><span class="date">Jun 2026</span><span>Joined the <a href="https://mpr.snu.ac.kr">Machine Perception &amp; Reasoning Lab</a> as an undergraduate research intern.</span></li>
+      <li><span class="date">Jun 2025</span><span>Joined the <a href="https://list.snu.ac.kr">Laboratory for Imaging Science &amp; Technology</a> as an undergraduate research intern.</span></li>
+    </ul>
+  </section>
+
+  <!-- ===================== Research ===================== -->
+  <section>
+    <h2>Research</h2>
+    <p class="section-intro">
+      I'm interested in resource-efficient medical foundation models, generative models for medical imaging,
+      and cross-model knowledge transfer: how a capability learned by one model can be carried to another
+      without retraining it. Representative work is <span style="background: var(--highlight);">highlighted</span>.
+    </p>
+
+    <article class="paper highlight">
+      <div class="thumb">
+        <img src="images/ckm.svg" alt="A fine-tuned source CLIP (ViT-B/16, 12 blocks) carries its per-block task update to matched blocks of a target CLIP (ViT-L/14, 24 blocks) using a few unlabeled images and no target training">
+      </div>
+      <div class="info">
+        <span class="papertitle">Cross-Architecture Knowledge Migration</span>
+        <span class="authors"><strong>Junha Park</strong>, <a href="https://ppolon.github.io">Jonghyun Choi</a></span>
+        <span class="venue"><em>Manuscript in preparation</em>, 2026</span>
+        <span class="paper-links"><a href="data/ckm_poster.pdf">poster</a></span>
+        <p class="desc">
+          Fine-tuning every new backbone again costs labels and compute. We carry a task learned by a
+          fine-tuned CLIP ViT over to a different CLIP model, one with other pretraining data, width, or depth,
+          using only a few unlabeled calibration images and no training of the target model.
+        </p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="thumb">
+        <img src="images/icmri.jpg" alt="Example instructions and results: denoising a T2 slice, reconstructing a T2 scan from 6-fold undersampled data, and segmenting a tumor on FLAIR">
+      </div>
+      <div class="info">
+        <span class="papertitle">Instruction-Following Deep Learning Model for Multiple Brain-MRI Downstream Tasks</span>
+        <span class="authors"><strong>Junha Park</strong>, <a href="https://list.snu.ac.kr/jongho-lee">Jongho Lee</a></span>
+        <span class="venue"><em>International Congress on MRI (ICMRI)</em>, 2026 &nbsp;(Poster)</span>
+        <span class="award">Best Trainee Poster Presentation Award (Silver)</span>
+        <span class="paper-links"><a href="data/icmri2026_poster.jpg">poster</a></span>
+        <p class="desc">
+          A single model adapted from Stable Diffusion v1.5 performs brain-MRI denoising, reconstruction from
+          undersampled k-space, and tumor segmentation, chosen only by a natural-language instruction.
+          It stays close to dedicated task-specific networks while giving better perceptual quality.
+        </p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="thumb">
+        <img src="images/qsm.jpg" alt="Magnetic field measurement and the reconstructed susceptibility map of a brain slice">
+      </div>
+      <div class="info">
+        <span class="papertitle">Generative Models for Quantitative Susceptibility Mapping</span>
+        <span class="authors"><strong>Junha Park</strong>, advised by <a href="https://list.snu.ac.kr/jongho-lee">Jongho Lee</a></span>
+        <span class="venue"><em>Research project</em>, Laboratory for Imaging Science &amp; Technology, 2025</span>
+        <p class="desc">
+          A 3D diffusion prior trained on COSMOS susceptibility-map patches, combined with a closed-form,
+          physics-based data-consistency step, reconstructs susceptibility maps from MRI field measurements.
+          Adapting the prior to rectified-flow sampling halves the number of network evaluations.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== Experience ===================== -->
+  <section>
+    <h2>Experience</h2>
+    <ul class="entries">
+      <li>
+        <div class="entry-head">
+          <span><a href="https://mpr.snu.ac.kr"><strong>Machine Perception &amp; Reasoning Lab</strong></a>, Seoul National University</span>
+          <span class="when">Jun 2026 – Present</span>
+        </div>
+        <div class="entry-sub">Undergraduate Research Intern · Advisor: <a href="https://ppolon.github.io">Prof. Jonghyun Choi</a></div>
+        <ul class="entry-notes">
+          <li>Cross-architecture knowledge migration between CLIP models</li>
+          <li>Research proposal: semantic experts for continual learning in language models</li>
+        </ul>
+      </li>
+      <li>
+        <div class="entry-head">
+          <span><a href="https://list.snu.ac.kr"><strong>Laboratory for Imaging Science &amp; Technology</strong></a>, Seoul National University</span>
+          <span class="when">Jun – Aug 2025; Dec 2025 – Feb 2026</span>
+        </div>
+        <div class="entry-sub">Undergraduate Research Intern · Advisor: <a href="https://list.snu.ac.kr/jongho-lee">Prof. Jongho Lee</a></div>
+        <ul class="entry-notes">
+          <li>Instruction-following brain-MRI model</li>
+          <li>Generative models for quantitative susceptibility mapping</li>
+        </ul>
+      </li>
+      <li>
+        <div class="entry-head">
+          <span><strong>Republic of Korea Air Force</strong></span>
+          <span class="when">Mar 2023 – Jan 2025</span>
+        </div>
+        <div class="entry-sub">Sergeant · Information Systems Specialist, 15th Special Mission Air Wing</div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===================== Education ===================== -->
+  <section>
+    <h2>Education</h2>
+    <ul class="entries">
+      <li>
+        <div class="entry-head">
+          <span><strong>Seoul National University</strong></span>
+          <span class="when">Mar 2021 – Present</span>
+        </div>
+        <div class="entry-sub">B.S. in Electrical and Computer Engineering</div>
+        <div class="entry-sub">On leave for mandatory military service, Mar 2023 – Jan 2025</div>
+      </li>
+      <li>
+        <div class="entry-head">
+          <span><strong>Seoul Science High School</strong></span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===================== Honors ===================== -->
+  <section>
+    <h2>Honors &amp; Awards</h2>
+    <ul class="entries">
+      <li>
+        <div class="entry-head">
+          <span><strong>Best Trainee Poster Presentation Award (Silver)</strong>, International Congress on MRI (ICMRI)</span>
+          <span class="when">2026</span>
+        </div>
+      </li>
+      <li>
+        <div class="entry-head">
+          <span><strong>Eminence Scholarship</strong> (full tuition), Department of ECE, SNU</span>
+          <span class="when">Fall 2022; Fall 2026</span>
+        </div>
+      </li>
+      <li>
+        <div class="entry-head">
+          <span><strong>Merit-Based Scholarship</strong> (partial tuition), Department of ECE, SNU</span>
+          <span class="when">Spring 2022; Spring 2025; Fall 2025; Spring 2026</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    Design adapted from <a href="https://github.com/jonbarron/jonbarron.github.io">Jon Barron's website</a>.
+    Last updated November 2026.
+  </footer>
+
+</main>
+</body>
+</html>

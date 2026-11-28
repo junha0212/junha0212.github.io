@@ -1,0 +1,220 @@
+/* Layout and look adapted from Jon Barron's academic website template
+   (https://github.com/jonbarron/jonbarron.github.io). */
+
+:root {
+  --text: #1a1a1a;
+  --muted: #5f5f5f;
+  --link: #1772d0;
+  --link-hover: #f09228;
+  --highlight: #ffffd0;
+  --award: #b5470b;
+  --rule: #e6e6e6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--text);
+  font-family: "Lato", Verdana, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus { color: var(--link-hover); }
+
+p { margin: 0 0 14px; }
+
+/* ---------- Intro ---------- */
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.intro-text { flex: 1 1 auto; }
+
+.name {
+  margin: 0 0 18px;
+  font-size: 34px;
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+.links {
+  margin-top: 6px;
+  text-align: center;
+}
+
+.links a + a::before {
+  content: "/";
+  color: var(--muted);
+  margin: 0 10px;
+}
+
+.photo {
+  flex: 0 0 230px;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* ---------- Section headings ---------- */
+h2 {
+  margin: 44px 0 14px;
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.section-intro { margin-bottom: 8px; }
+
+/* ---------- News ---------- */
+.news {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.news li {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+.news .date {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Research entries ---------- */
+.paper {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 18px 14px;
+  border-radius: 6px;
+}
+
+.paper.highlight { background: var(--highlight); }
+
+.paper .thumb {
+  flex: 0 0 240px;
+}
+
+.paper .thumb img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.paper .info { flex: 1 1 auto; }
+
+.papertitle {
+  font-weight: 700;
+  font-size: 15.5px;
+}
+
+.paper .authors,
+.paper .venue { display: block; }
+
+.paper .award {
+  display: block;
+  color: var(--award);
+  font-weight: 700;
+}
+
+.paper .paper-links { display: block; margin-top: 2px; }
+
+.paper .desc {
+  margin: 8px 0 0;
+}
+
+/* ---------- Experience / Education / Awards ---------- */
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.entries > li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.entries > li:last-child { border-bottom: none; }
+
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.entry-head .when {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-style: italic;
+  text-align: right;
+}
+
+.entry-sub {
+  color: var(--muted);
+}
+
+.entry-notes {
+  margin: 2px 0 0;
+  padding-left: 20px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 48px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 680px) {
+  main { padding: 28px 16px 40px; }
+
+  .intro {
+    flex-direction: column-reverse;
+    gap: 20px;
+  }
+
+  .photo { flex: 0 0 auto; width: 170px; }
+
+  .name { font-size: 30px; }
+
+  .paper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 12px;
+  }
+
+  .paper .thumb { flex: 0 0 auto; width: 100%; max-width: 360px; }
+
+  .news li { grid-template-columns: 80px 1fr; }
+
+  .entry-head { flex-direction: column; gap: 0; }
+  .entry-head .when { text-align: left; }
+
+  footer { text-align: left; }
+}
